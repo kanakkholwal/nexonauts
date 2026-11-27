@@ -23,6 +23,7 @@ const twMergeConfig = {
 						"display-lg",
 						"display-xl",
 						"section",
+						"hero",
 						"13"
 					]
 				}

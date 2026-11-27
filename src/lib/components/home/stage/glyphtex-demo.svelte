@@ -44,7 +44,7 @@ let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $p
 				</p>
 				<p class="text-muted-foreground">{String.raw`\end{equation}`}</p>
 			</div>
-			<div class="relative m-4 ml-0 grid place-items-center rounded-xl bg-background">
+			<div class="relative m-4 ml-0 grid place-items-center rounded-xl bg-card">
 				<div
 					class="flex items-center gap-2 font-serif transition-[opacity,scale] duration-(--duration-slow) ease-(--ease-out) {compiled ? '' : 'scale-95 opacity-0'}"
 				>
@@ -57,7 +57,7 @@ let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $p
 					<span class="text-2xl italic">dx</span>
 				</div>
 				<span
-					class="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-card px-3 py-1 font-mono text-caption shadow-(--surface-shadow) transition-opacity duration-(--duration-slow) {compiled ? '' : 'opacity-0'}"
+					class="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-background px-3 py-1 font-mono text-caption transition-opacity duration-(--duration-slow) {compiled ? '' : 'opacity-0'}"
 				>
 					<IconCheck class="size-3.5 text-success-strong" aria-hidden="true" />Compiled in 0.4s
 				</span>

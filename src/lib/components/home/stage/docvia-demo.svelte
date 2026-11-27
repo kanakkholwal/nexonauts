@@ -46,18 +46,18 @@ let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $p
 >
 	<Window title="docvia build" class="top-4 left-4 h-[430px] w-[688px]">
 		<div class="grid h-full grid-cols-[1fr_auto_1fr] items-start gap-4 p-8">
-			<div class="rounded-xl bg-background p-5 font-mono text-body-sm leading-7">
+			<div class="rounded-xl bg-card p-5 font-mono text-body-sm leading-7">
 				<p class="text-caption text-muted-foreground">guide.md</p>
 				<p class="mt-2 font-medium"># Install</p>
 				<p class="text-muted-foreground">Run the build.</p>
 				<p class="mt-2 text-muted-foreground">docvia build</p>
 			</div>
 			<span
-				class="mt-24 grid size-9 place-items-center rounded-full bg-card text-muted-foreground shadow-(--surface-shadow) transition-colors duration-(--duration-base) {building ? 'text-primary' : ''}"
+				class="mt-24 grid size-9 place-items-center rounded-full bg-background text-muted-foreground transition-colors duration-(--duration-base) {building ? 'text-primary' : ''}"
 			>
 				<IconArrowRight class="size-4" aria-hidden="true" />
 			</span>
-			<div class="rounded-xl bg-background p-5 font-mono text-body-sm leading-7">
+			<div class="rounded-xl bg-card p-5 font-mono text-body-sm leading-7">
 				<p class="text-caption text-muted-foreground">guide.ts</p>
 				<div class="mt-2">
 					{#each out as line, i (line)}

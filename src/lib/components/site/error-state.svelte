@@ -52,7 +52,7 @@ const showDetail = $derived(status !== 404 && Boolean(detail));
 			</Button>
 			<Button
 				href={appConfig.githubRepo}
-				variant="accent"
+				variant="secondary"
 				size="lg"
 				class="rounded-md"
 				target="_blank"

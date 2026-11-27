@@ -43,8 +43,8 @@ let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $p
 >
 	<Window title="orbit.nexonauts.com/compress" class="top-4 left-4 h-[430px] w-[688px]">
 		<div class="flex flex-col gap-3 p-8">
-			<div class="flex items-center gap-4 rounded-2xl bg-background p-5">
-				<span class="grid size-12 place-items-center rounded-xl bg-card text-muted-foreground">
+			<div class="flex items-center gap-4 rounded-2xl bg-card p-5">
+				<span class="grid size-12 place-items-center rounded-xl bg-background text-muted-foreground">
 					<IconFileTypePdf class="size-6" aria-hidden="true" />
 				</span>
 				<div class="min-w-0">
@@ -60,8 +60,8 @@ let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $p
 				</span>
 			</div>
 			{#each [["photos.pdf", "5.2 MB"], ["slides.pdf", "12 MB"]] as [name, size] (name)}
-				<div class="flex items-center gap-4 rounded-2xl bg-background px-5 py-3">
-					<span class="grid size-9 place-items-center rounded-lg bg-card text-muted-foreground">
+				<div class="flex items-center gap-4 rounded-2xl bg-card px-5 py-3">
+					<span class="grid size-9 place-items-center rounded-lg bg-background text-muted-foreground">
 						<IconFileTypePdf class="size-5" aria-hidden="true" />
 					</span>
 					<p class="text-body-sm font-medium">{name}</p>

@@ -43,12 +43,12 @@ async function script({ wait }: StageCtx) {
 >
 	<Window title="terminal" class="top-4 left-4 h-[430px] w-[688px]">
 		<div class="flex flex-col gap-6 p-8">
-			<p class="rounded-xl bg-background px-5 py-4 font-mono text-body-sm">
+			<p class="rounded-xl bg-card px-5 py-4 font-mono text-body-sm">
 				<span class="text-muted-foreground">$</span>
 				{cmd.slice(0, n)}<span class="ml-px inline-block h-4 w-px translate-y-0.5 bg-foreground"></span>
 			</p>
 			<div
-				class="flex flex-col gap-5 rounded-2xl bg-background p-6 transition-[opacity,translate] duration-(--duration-slow) ease-(--ease-out) {shown ? '' : 'translate-y-2 opacity-0'}"
+				class="flex flex-col gap-5 rounded-2xl bg-card p-6 transition-[opacity,translate] duration-(--duration-slow) ease-(--ease-out) {shown ? '' : 'translate-y-2 opacity-0'}"
 			>
 				<div class="flex flex-wrap items-center gap-3">
 					<Button size="sm" tabindex={-1}>Save</Button>

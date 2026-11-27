@@ -47,11 +47,11 @@ async function script({ wait }: StageCtx) {
 				</p>
 			</div>
 			<div class="flex">
-				<p class="max-w-[80%] rounded-2xl bg-background px-4 py-3 text-body-sm {said === 0 ? 'opacity-0' : ''}">
+				<p class="max-w-[80%] rounded-2xl bg-card px-4 py-3 text-body-sm {said === 0 ? 'opacity-0' : ''}">
 					{answer.slice(0, said)}
 				</p>
 			</div>
-			<span class="mt-auto flex w-fit items-center gap-2 rounded-full bg-background px-3 py-1.5 font-mono text-caption text-muted-foreground">
+			<span class="mt-auto flex w-fit items-center gap-2 rounded-full bg-card px-3 py-1.5 font-mono text-caption text-muted-foreground">
 				<IconLock class="size-3.5" aria-hidden="true" />Local model
 			</span>
 		</div>

@@ -1,7 +1,7 @@
 <script lang="ts">
 import IconArrowRight from "@tabler/icons-svelte/icons/arrow-right";
 import IconArrowUpRight from "@tabler/icons-svelte/icons/arrow-up-right";
-import IconChevronDown from "@tabler/icons-svelte/icons/chevron-down";
+import IconPlus from "@tabler/icons-svelte/icons/plus";
 import ProductArt from "$lib/components/home/product-art.svelte";
 import { cn } from "$lib/utils";
 import type { MenuGroup } from "./nav-data";
@@ -29,8 +29,12 @@ function measure() {
 	const rowRect = row.getBoundingClientRect();
 	const triggerRect = trigger.getBoundingClientRect();
 	const width = panel.scrollWidth;
-	const ideal = triggerRect.left - rowRect.left + triggerRect.width / 2 - width / 2;
-	box = { width, height: panel.scrollHeight, left: ideal };
+	// Wide panels centre on the viewport; narrow ones sit under their trigger. Both stay 16px inside.
+	const margin = 16;
+	const under = triggerRect.left + triggerRect.width / 2 - width / 2;
+	const wanted = width > 600 ? (window.innerWidth - width) / 2 : under;
+	const clamped = Math.max(margin, Math.min(wanted, window.innerWidth - margin - width));
+	box = { width, height: panel.scrollHeight, left: clamped - rowRect.left };
 }
 
 $effect(() => {
@@ -110,10 +114,10 @@ const linkClass =
 			)}
 		>
 			{group.label}
-			<IconChevronDown
+			<IconPlus
 				class={cn(
 					"size-3.5 transition-transform duration-(--duration-ui) ease-(--ease-out) motion-reduce:transition-none",
-					isOpen && "rotate-180"
+					isOpen && "rotate-45"
 				)}
 				aria-hidden="true"
 			/>
@@ -129,8 +133,8 @@ const linkClass =
 			open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
 		)}
 		style="width:{box.width}px;height:{box.height}px;transform:translate3d({box.left}px,{open
-			? 10
-			: 4}px,0) scale({open ? 1 : 0.98});"
+			? 30
+			: 20}px,0) scale({open ? 1 : 0.98});"
 		onmouseenter={cancelClose}
 		onmouseleave={scheduleClose}
 		role="presentation"
@@ -145,52 +149,122 @@ const linkClass =
 				)}
 				inert={!isOpen}
 			>
-				<ul class="grid w-[36rem] grid-cols-2 gap-2 p-2">
-					{#each group.items as item, n (item.href)}
-						{@const Icon = item.icon}
-						{@const featured = n === 0 && Boolean(item.slug) && group.items.length > 2}
-						<li class={cn(featured && "row-span-2")}>
-							<a
-								href={item.href}
-								target={item.external ? "_blank" : undefined}
-								rel={item.external ? "noopener noreferrer" : undefined}
-								onclick={closeNow}
-								aria-current={isCurrent(item.href) ? "page" : undefined}
-								class={cn(
-									"flex h-full gap-3 rounded-2xl bg-foreground/[0.045] p-3 transition-colors duration-(--duration-ui) hover:bg-foreground/[0.08] aria-[current=page]:bg-foreground/[0.08] motion-reduce:transition-none",
-									featured && "flex-col"
-								)}
-							>
-								{#if item.slug}
-									<span
-										class={cn(
-											"grid shrink-0 place-items-center overflow-clip rounded-xl bg-background p-1.5",
-											featured ? "h-32 w-full" : "h-10 w-14"
-										)}
-										aria-hidden="true"
-									>
-										<ProductArt slug={item.slug} />
-									</span>
-								{:else if Icon}
-									<span class="grid size-9 shrink-0 place-items-center rounded-xl bg-background">
-										<Icon class="size-4 text-muted-foreground" aria-hidden="true" />
-									</span>
-								{/if}
-								<span class="min-w-0">
-									<span class="flex items-center gap-1 text-body-sm font-medium text-foreground">
-										{item.label}
-										{#if item.external}
-											<IconArrowUpRight class="size-3 text-muted-foreground" aria-hidden="true" />
-										{/if}
-									</span>
-									<span class="mt-0.5 block text-caption text-muted-foreground">
-										{item.description}
-									</span>
+				{#if group.items.length > 3 && group.items.every((i) => i.slug)}
+					{@const [lead, ...rest] = group.items}
+					{@const stacked = rest.slice(0, 2)}
+					{@const chips = rest.slice(2)}
+					<div class="grid w-[54rem] grid-cols-[1.2fr_1fr_1fr] gap-2 p-2">
+						<a
+							href={lead.href}
+							target={lead.external ? "_blank" : undefined}
+							rel={lead.external ? "noopener noreferrer" : undefined}
+							onclick={closeNow}
+							class="flex flex-col gap-4 rounded-2xl bg-linear-to-b from-foreground/[0.07] to-foreground/[0.02] p-3 transition-colors duration-(--duration-ui) hover:from-foreground/[0.1] motion-reduce:transition-none"
+						>
+							<span class="grid h-36 place-items-center overflow-clip rounded-xl bg-background p-2" aria-hidden="true">
+								<ProductArt slug={lead.slug!} />
+							</span>
+							<span class="px-1 pb-1">
+								<span class="flex items-center gap-1 text-body font-medium text-foreground">
+									{lead.label}
+									<IconArrowUpRight class="size-3.5 text-muted-foreground" aria-hidden="true" />
 								</span>
-							</a>
-						</li>
-					{/each}
-				</ul>
+								<span class="mt-0.5 block text-body-sm text-muted-foreground">{lead.description}</span>
+							</span>
+						</a>
+
+						<div class="flex flex-col gap-2">
+							{#each stacked as item (item.href)}
+								<a
+									href={item.href}
+									target={item.external ? "_blank" : undefined}
+									rel={item.external ? "noopener noreferrer" : undefined}
+									onclick={closeNow}
+									class="flex flex-1 flex-col justify-between gap-4 rounded-2xl bg-foreground/[0.045] p-3 transition-colors duration-(--duration-ui) hover:bg-foreground/[0.08] motion-reduce:transition-none"
+								>
+									<span class="grid h-10 w-14 place-items-center overflow-clip rounded-xl bg-background p-1.5" aria-hidden="true">
+										<ProductArt slug={item.slug!} />
+									</span>
+									<span>
+										<span class="flex items-center gap-1 text-body-sm font-medium text-foreground">
+											{item.label}
+											<IconArrowUpRight class="size-3 text-muted-foreground" aria-hidden="true" />
+										</span>
+										<span class="mt-0.5 block text-caption text-muted-foreground">{item.description}</span>
+									</span>
+								</a>
+							{/each}
+						</div>
+
+						<div class="flex flex-col gap-2">
+							<p class="px-1 pt-1 text-caption text-muted-foreground">Also from the lab</p>
+							{#each chips as item (item.href)}
+								<a
+									href={item.href}
+									target={item.external ? "_blank" : undefined}
+									rel={item.external ? "noopener noreferrer" : undefined}
+									onclick={closeNow}
+									class="flex min-h-14 items-center gap-3 rounded-xl bg-foreground/[0.045] p-2 pr-3 transition-colors duration-(--duration-ui) hover:bg-foreground/[0.08] motion-reduce:transition-none"
+								>
+									<span class="grid h-10 w-14 shrink-0 place-items-center overflow-clip rounded-lg bg-background p-1.5" aria-hidden="true">
+										<ProductArt slug={item.slug!} />
+									</span>
+									<span class="min-w-0">
+										<span class="block text-body-sm font-medium text-foreground">{item.label}</span>
+										<span class="block truncate text-caption text-muted-foreground">{item.description}</span>
+									</span>
+								</a>
+							{/each}
+						</div>
+					</div>
+				{:else}
+					<ul class="grid w-[36rem] grid-cols-2 gap-2 p-2">
+						{#each group.items as item, n (item.href)}
+							{@const Icon = item.icon}
+							{@const featured = n === 0 && Boolean(item.slug) && group.items.length > 2}
+							<li class={cn(featured && "row-span-2")}>
+								<a
+									href={item.href}
+									target={item.external ? "_blank" : undefined}
+									rel={item.external ? "noopener noreferrer" : undefined}
+									onclick={closeNow}
+									aria-current={isCurrent(item.href) ? "page" : undefined}
+									class={cn(
+										"flex h-full gap-3 rounded-2xl bg-foreground/[0.045] p-3 transition-colors duration-(--duration-ui) hover:bg-foreground/[0.08] aria-[current=page]:bg-foreground/[0.08] motion-reduce:transition-none",
+										featured && "flex-col"
+									)}
+								>
+									{#if item.slug}
+										<span
+											class={cn(
+												"grid shrink-0 place-items-center overflow-clip rounded-xl bg-background p-1.5",
+												featured ? "h-32 w-full" : "h-10 w-14"
+											)}
+											aria-hidden="true"
+										>
+											<ProductArt slug={item.slug} />
+										</span>
+									{:else if Icon}
+										<span class="grid size-9 shrink-0 place-items-center rounded-xl bg-background">
+											<Icon class="size-4 text-muted-foreground" aria-hidden="true" />
+										</span>
+									{/if}
+									<span class="min-w-0">
+										<span class="flex items-center gap-1 text-body-sm font-medium text-foreground">
+											{item.label}
+											{#if item.external}
+												<IconArrowUpRight class="size-3 text-muted-foreground" aria-hidden="true" />
+											{/if}
+										</span>
+										<span class="mt-0.5 block text-caption text-muted-foreground">
+											{item.description}
+										</span>
+									</span>
+								</a>
+							</li>
+						{/each}
+					</ul>
+				{/if}
 
 				{#if group.footer}
 					<a

@@ -1,5 +1,6 @@
 <script lang="ts">
 import IconChevronRight from "@tabler/icons-svelte/icons/chevron-right";
+import { RevealText } from "$lib/components/text/reveal-text";
 import { Button } from "$lib/components/ui/button";
 import type { Product } from "$lib/data/products";
 import {
@@ -25,12 +26,11 @@ const demos = {
 const Demo = $derived(demos[product.slug as keyof typeof demos]);
 </script>
 
-<!-- Optical centre: less space above than below, so the content does not read low. -->
 <section
 	id="row-{product.slug}"
 	data-slug={product.slug}
 	aria-labelledby="row-{product.slug}-title"
-	class="project flex min-h-svh items-center pt-[20dvh] pb-[26dvh]"
+	class="project flex min-h-svh items-center py-16"
 >
 	<div
 		class="mx-auto grid w-full max-w-page items-center gap-12 px-5 sm:px-10 md:grid-cols-12 md:gap-x-8 lg:px-14"
@@ -38,11 +38,17 @@ const Demo = $derived(demos[product.slug as keyof typeof demos]);
 		<div class="min-w-0 md:col-span-5">
 			<h2
 				id="row-{product.slug}-title"
-				class="rise text-section font-medium text-balance"
+				class="text-section font-medium text-balance"
 				style:view-transition-name="product-{product.slug}"
 			>
-				<span class="block text-foreground">{product.name}</span>
-				<span class="block text-muted-foreground">{product.category} {product.qualifier}</span>
+				<RevealText
+					text={product.name}
+					trigger="view"
+					mask
+					staggerMs={70}
+					class="block text-foreground"
+				/>
+				<span class="rise block text-muted-foreground">{product.category} {product.qualifier}</span>
 			</h2>
 			<p class="rise mt-4 max-w-[46ch] text-body-lg text-pretty text-muted-foreground">
 				{product.line}

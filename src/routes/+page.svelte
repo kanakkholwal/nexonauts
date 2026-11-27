@@ -3,25 +3,10 @@ import { appConfig } from "@/project.config";
 import { Hero, Projects } from "$lib/components/home";
 import { SiteFrame } from "$lib/components/site";
 import { FaqList } from "$lib/components/surfaces";
-import { Grain } from "$lib/components/ui/grain";
 import { shippedProducts } from "$lib/data/products";
 
-// The three things a first visit has to be told, and the only place the page says them.
-const stands = [
-	{
-		lead: "Free to use today.",
-		line: "Some may add a paid tier later. That will be said on the product itself, in plain words, before anything changes."
-	},
-	{
-		lead: "No account to start.",
-		line: "The products open and work without a sign-up. Recast has an optional cloud tier with its own account."
-	},
-	{
-		lead: "The source is public.",
-		line: "Every product is built in the open. The repositories are on GitHub and the issues are too."
-	}
-];
-
+// The three facts a first visit needs (free, no account, public source) live here and nowhere
+// else, so the page never says them twice.
 const faqs = [
 	{
 		q: "What is Nexonauts?",
@@ -29,19 +14,19 @@ const faqs = [
 	},
 	{
 		q: "Is it free?",
-		a: "The products are free to use today. Some may add paid versions or tiers later, and that will be stated on the product."
+		a: "Free to use today. Some may add a paid tier later, and that will be said on the product itself, in plain words, before anything changes."
 	},
 	{
 		q: "Do I need an account?",
-		a: "Not to use the products. Recast has an optional cloud tier with its own sign-up."
+		a: "No. The products open and work without a sign-up. Recast has an optional cloud tier with its own account."
 	},
 	{
 		q: "Can I read the source?",
-		a: "Yes. Each product has a public repository on GitHub, linked from its section above."
+		a: "Yes. Every product is built in the open: the repositories and the issues are on GitHub, linked from each product above."
 	},
 	{
 		q: "How finished are these?",
-		a: "Orbit and Docvia are stable. Recast is stable on Windows and beta elsewhere. Glyphtex is the newest and changes most. Specimen is in development."
+		a: "Orbit and Docvia are stable. Recast is stable on Windows and beta elsewhere. Airlock is a Windows pre-release. Glyphtex is the newest and changes most. Specimen is in development."
 	}
 ];
 
@@ -69,49 +54,17 @@ const description =
 	<div>
 		<Hero />
 
-		<!-- A scroll target, nothing more. aria-labelledby pointed at an id that no longer
-		     exists, and aria-label on a generic div is ignored, so neither belongs here. -->
 		<Projects products={shippedProducts} />
 
 		<section
-			id="stands"
-			class="relative isolate scroll-mt-20 bg-muted"
-			aria-labelledby="stands-title"
-		>
-			<Grain glow strength={0.6} />
-			<div class="relative mx-auto w-full max-w-page px-5 py-20 sm:px-10 md:py-28 lg:px-14">
-			<div class="mb-12 md:mb-16">
-				<h2 id="stands-title" class="text-heading-lg font-medium lg:text-display">
-					Where this stands.
-				</h2>
-			</div>
-			<dl class="flex flex-col gap-12 md:gap-16">
-				{#each stands as item (item.lead)}
-					<div
-						class="grid gap-3 md:grid-cols-[minmax(0,18rem)_1fr] md:items-baseline md:gap-12"
-					>
-						<dt class="text-subheading font-medium text-balance text-foreground lg:text-heading">
-							{item.lead}
-						</dt>
-						<dd class="max-w-[52ch] text-body-lg text-pretty text-muted-foreground">{item.line}</dd>
-					</div>
-				{/each}
-			</dl>
-			</div>
-		</section>
-
-		<section
 			id="faq"
-			class="mx-auto grid w-full max-w-page scroll-mt-20 gap-10 px-5 py-20 sm:px-10 md:grid-cols-12 md:py-28 lg:px-14"
+			class="mx-auto grid w-full max-w-page scroll-mt-20 gap-10 px-5 py-24 sm:px-10 md:grid-cols-12 md:gap-x-8 md:py-32 lg:px-14"
 			aria-labelledby="faq-title"
 		>
-			<h2 id="faq-title" class="text-heading-lg font-medium text-balance md:col-span-4 lg:text-display">
-				Questions.
-			</h2>
-			<div class="md:col-span-8">
+			<h2 id="faq-title" class="text-section font-medium text-balance md:col-span-5">Questions</h2>
+			<div class="md:col-span-7 md:col-start-6">
 				<FaqList items={faqs} />
 			</div>
 		</section>
-
 	</div>
 </SiteFrame>

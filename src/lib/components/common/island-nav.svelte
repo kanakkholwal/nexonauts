@@ -77,7 +77,7 @@ const linkClass =
 			href={appConfig.socials.github}
 			target="_blank"
 			rel="noopener noreferrer"
-			variant="accent"
+			variant="ghost"
 			size="sm"
 			class="hidden rounded-full md:inline-flex"
 		>
@@ -108,7 +108,7 @@ const linkClass =
 	     Two elements: GSAP owns the outer transform, the CSS entrance the inner one. -->
 	<div class="fixed inset-x-0 top-0 z-50 hidden md:block" data-motion="nav-shelf">
 		<div class="slide">
-			<NotchedShelf fill="text-card" class="h-16">
+			<NotchedShelf fill="text-card/75 [&>div]:backdrop-blur-md" class="h-16">
 				<div class="flex h-16 items-center gap-4 px-5 lg:gap-6 lg:px-6">
 					{@render brand()}
 					{@render linkList()}
@@ -122,8 +122,7 @@ const linkClass =
 	     separate element so scroll can draw it; the class keeps it without JS. -->
 	<div
 		class={cn(
-			"bg-card fixed inset-x-0 top-0 z-50 transition-colors duration-(--duration-ui) ease-(--ease-out) motion-reduce:transition-none",
-			scrolled ? " backdrop-blur-md" : "",
+			"bg-card/75 fixed inset-x-0 top-0 z-50 backdrop-blur-md transition-colors duration-(--duration-ui) ease-(--ease-out) motion-reduce:transition-none",
 			"md:hidden"
 		)}
 		data-motion="nav"
