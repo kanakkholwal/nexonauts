@@ -1,10 +1,12 @@
 <script lang="ts">
 import { Button } from "$lib/components/ui/button";
+import { Grain } from "$lib/components/ui/grain";
 import { HeroDemo } from "./stage";
 </script>
 
-<section class="relative overflow-clip bg-background pt-32 md:pt-40">
-	<div class="mx-auto w-full max-w-page px-5 sm:px-10 lg:px-14">
+<section class="relative isolate overflow-clip bg-background pt-32 md:pt-40">
+	<Grain glow strength={0.55} class="mask-b-from-60%" />
+	<div class="relative mx-auto w-full max-w-page px-5 sm:px-10 lg:px-14">
 		<h1
 			class="enter max-w-[18ch] text-heading-lg font-medium text-balance md:text-display lg:text-[4.5rem] lg:leading-[1.02] lg:tracking-[-0.035em]"
 		>
@@ -23,7 +25,7 @@ import { HeroDemo } from "./stage";
 		</div>
 	</div>
 
-	<div class="enter mx-auto mt-14 w-full max-w-[1280px] px-2 md:mt-20 md:px-8">
+	<div class="enter relative mx-auto mt-14 w-full max-w-[1280px] px-2 md:mt-20 md:px-8">
 		<HeroDemo />
 	</div>
 </section>

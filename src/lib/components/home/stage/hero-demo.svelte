@@ -24,9 +24,12 @@ async function script({ cursor, wait }: import("./cursor.svelte").StageCtx) {
 	phase = 2;
 	await cursor.to("[data-t=out]", 900, [0.8, 0.5]);
 }
+
+let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $props();
 </script>
 
 <Stage
+	{active}
 	width={1120}
 	height={540}
 	{script}
@@ -94,7 +97,7 @@ async function script({ cursor, wait }: import("./cursor.svelte").StageCtx) {
 	</Window>
 
 	<div
-		class="absolute top-4 right-20 z-10 flex items-center gap-2.5 rounded-xl bg-popover px-4 py-2.5 shadow-(--overlay-shadow) transition-[opacity,translate] duration-(--duration-slow) ease-(--ease-out) {phase === 2 ? '' : '-translate-y-2 opacity-0'}"
+		class="absolute top-4 right-20 z-10 flex items-center gap-2.5 rounded-xl bg-(--glass-bg) px-4 py-2.5 shadow-(--overlay-shadow) backdrop-blur-xl transition-[opacity,translate] duration-(--duration-slow) ease-(--ease-out) {phase === 2 ? '' : '-translate-y-2 opacity-0'}"
 	>
 		<span class="size-2 rounded-full bg-success"></span>
 		<span class="font-mono text-caption text-muted-foreground">Network</span>

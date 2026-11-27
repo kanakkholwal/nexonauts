@@ -15,16 +15,20 @@ async function script({ cursor, wait }: StageCtx) {
 	await wait(900);
 	await cursor.to("[data-t=field]", 900, [0.3, 0.5]);
 }
+
+let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $props();
 </script>
 
 <Stage
+	{active}
+	{plain}
 	width={720}
 	height={450}
 	{script}
 	reset={() => (zoomed = false)}
 	poster={() => (zoomed = true)}
 >
-	<Window title="Recast" class="top-10 left-9 h-[430px] w-[700px]">
+	<Window title="Recast" class="top-4 left-4 h-[430px] w-[688px]">
 		<div class="flex h-full flex-col">
 			<div class="relative m-4 mb-0 flex-1 overflow-clip rounded-xl bg-background">
 				<div

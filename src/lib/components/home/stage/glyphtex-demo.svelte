@@ -16,9 +16,13 @@ async function script({ wait }: StageCtx) {
 	await wait(300);
 	compiled = true;
 }
+
+let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $props();
 </script>
 
 <Stage
+	{active}
+	{plain}
 	width={720}
 	height={450}
 	{script}
@@ -31,7 +35,7 @@ async function script({ wait }: StageCtx) {
 		compiled = true;
 	}}
 >
-	<Window title="main.tex" class="top-10 left-9 h-[430px] w-[700px]">
+	<Window title="main.tex" class="top-4 left-4 h-[430px] w-[688px]">
 		<div class="grid h-full grid-cols-2">
 			<div class="p-8 font-mono text-body-sm leading-7">
 				<p class="text-muted-foreground">{String.raw`\begin{equation}`}</p>
@@ -44,9 +48,9 @@ async function script({ wait }: StageCtx) {
 				<div
 					class="flex items-center gap-2 font-serif transition-[opacity,scale] duration-(--duration-slow) ease-(--ease-out) {compiled ? '' : 'scale-95 opacity-0'}"
 				>
-					<span class="relative pr-4 text-6xl font-light">∫<sub class="absolute bottom-0 left-6 text-body-sm">0</sub><sup class="absolute top-0 left-7 text-body-sm">1</sup></span>
+					<span class="relative pr-4 text-6xl font-light">∫<sub class="leading-0 absolute bottom-0 left-6 text-body-sm">0</sub><sup class="leading-0 absolute top-0 left-7 text-body-sm">1</sup></span>
 					<span class="inline-flex flex-col items-center text-2xl leading-tight">
-						<span class="px-1">x<sup class="text-caption">2</sup></span>
+						<span class="px-1">x<sup class="leading-0 text-caption">2</sup></span>
 						<span class="h-px w-full bg-foreground"></span>
 						<span class="px-1">1+x</span>
 					</span>

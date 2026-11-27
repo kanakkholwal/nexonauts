@@ -22,9 +22,13 @@ async function script({ cursor, wait }: StageCtx) {
 	}
 	phase = 2;
 }
+
+let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $props();
 </script>
 
 <Stage
+	{active}
+	{plain}
 	width={720}
 	height={450}
 	{script}
@@ -37,7 +41,7 @@ async function script({ cursor, wait }: StageCtx) {
 		pct = 100;
 	}}
 >
-	<Window title="orbit.nexonauts.com/compress" class="top-10 left-9 h-[430px] w-[700px]">
+	<Window title="orbit.nexonauts.com/compress" class="top-4 left-4 h-[430px] w-[688px]">
 		<div class="flex flex-col gap-3 p-8">
 			<div class="flex items-center gap-4 rounded-2xl bg-background p-5">
 				<span class="grid size-12 place-items-center rounded-xl bg-card text-muted-foreground">

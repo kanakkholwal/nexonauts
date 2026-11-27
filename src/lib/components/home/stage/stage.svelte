@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { Snippet } from "svelte";
+import { Grain } from "$lib/components/ui/grain";
 import { cn } from "$lib/utils";
 import { type StageCtx, StageCursor } from "./cursor.svelte";
 
@@ -13,12 +14,14 @@ type Props = {
 	/** The finished frame: what SSR, reduced motion and an offscreen stage show. */
 	poster?: () => void;
 	hold?: number;
+	/** Chapters share one viewport, so only the shown one runs its script. */
+	active?: boolean;
 	/** No ground: the window sits on the page and bleeds off its edge. */
 	plain?: boolean;
 	class?: string;
 	children: Snippet;
 };
-let { width, height, script, reset, poster, hold = 2600, plain = false, class: className, children }: Props =
+let { width, height, script, reset, poster, hold = 2600, active = true, plain = false, class: className, children }: Props =
 	$props();
 
 let box: HTMLElement | null = $state(null);
@@ -48,7 +51,7 @@ $effect(() => {
 });
 
 $effect(() => {
-	if (!script || !visible) return;
+	if (!script || !visible || !active) return;
 	if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 	const id = ++run;
 	const alive = () => run === id;
@@ -85,9 +88,12 @@ $effect(() => {
 
 <div
 	bind:this={box}
-	class={cn("relative isolate overflow-clip", !plain && "rounded-3xl bg-foreground/[0.045] dark:bg-muted", className)}
+	class={cn("relative isolate", !plain && "overflow-clip rounded-2xl bg-foreground/[0.045] dark:bg-muted", className)}
 	style:aspect-ratio="{width} / {height}"
 >
+	{#if !plain}
+		<Grain strength={0.55} />
+	{/if}
 	<div
 		bind:this={canvas}
 		class="absolute top-0 left-0 origin-top-left transition-opacity duration-(--duration-base) ease-(--ease-out)"

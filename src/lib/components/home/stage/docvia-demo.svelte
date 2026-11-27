@@ -25,9 +25,13 @@ async function script({ wait }: StageCtx) {
 		await wait(160);
 	}
 }
+
+let { active = true, plain = false }: { active?: boolean; plain?: boolean } = $props();
 </script>
 
 <Stage
+	{active}
+	{plain}
 	width={720}
 	height={450}
 	{script}
@@ -40,7 +44,7 @@ async function script({ wait }: StageCtx) {
 		building = false;
 	}}
 >
-	<Window title="docvia build" class="top-10 left-9 h-[430px] w-[700px]">
+	<Window title="docvia build" class="top-4 left-4 h-[430px] w-[688px]">
 		<div class="grid h-full grid-cols-[1fr_auto_1fr] items-start gap-4 p-8">
 			<div class="rounded-xl bg-background p-5 font-mono text-body-sm leading-7">
 				<p class="text-caption text-muted-foreground">guide.md</p>
