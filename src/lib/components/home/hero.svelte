@@ -1,53 +1,30 @@
 <script lang="ts">
-import IconArrowDown from "@tabler/icons-svelte/icons/arrow-down";
-import IconCheck from "@tabler/icons-svelte/icons/check";
 import { Button } from "$lib/components/ui/button";
-import HeroCanvas from "./hero-canvas.svelte";
+import { HeroDemo } from "./stage";
 </script>
 
-<section class="relative isolate overflow-clip bg-muted" data-motion="hero">
-	<div
-		class="mx-auto grid w-full max-w-page items-center gap-12 px-5 pt-28 pb-16 sm:px-10 md:min-h-[88dvh] md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-14 md:pt-32 md:pb-20 lg:px-14"
-	>
-		<div data-motion="hero-copy">
-			<span
-				class="enter flex w-fit -rotate-2 items-center gap-2 rounded-md border border-border p-0.5 pl-2.5 text-caption font-semibold text-foreground"
-			>
-				<span><span class="text-primary">Includes</span> four products</span>
-				<span class="rounded-sm border border-border bg-background p-1">
-					<IconCheck class="size-3.75" aria-hidden="true" />
-				</span>
-			</span>
-			<h1
-				class="enter mt-5 max-w-[16ch] text-heading-lg font-medium text-balance md:text-display lg:text-display-xl"
-			>
-				Developer tools that do their work
-				<span class="text-primary">on your machine</span>
-			</h1>
-			<p class="enter mt-5 max-w-[44ch] text-body-lg text-pretty text-muted-foreground">
+<section class="relative overflow-clip bg-background pt-32 md:pt-40">
+	<div class="mx-auto w-full max-w-page px-5 sm:px-10 lg:px-14">
+		<h1
+			class="enter max-w-[18ch] text-heading-lg font-medium text-balance md:text-display lg:text-[4.5rem] lg:leading-[1.02] lg:tracking-[-0.035em]"
+		>
+			Developer tools that do their work
+			<span class="text-muted-foreground">on your machine.</span>
+		</h1>
+		<div class="enter mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+			<p class="max-w-[44ch] text-body-lg text-pretty text-muted-foreground">
 				Merge a PDF, record a demo, compile LaTeX, build your docs. Each one runs where you
 				already work.
 			</p>
-			<div class="enter mt-7">
-				<Button
-					href="#products"
-					size="lg"
-					class="group/cta gap-2.5 rounded-md px-5 font-semibold"
-				>
-					See the products
-					<span
-						class="grid size-6 place-items-center rounded-sm bg-action-foreground/15 transition-transform duration-(--duration-ui) ease-(--ease-out) group-hover/cta:translate-y-0.5 motion-reduce:transition-none"
-						aria-hidden="true"
-					>
-						<IconArrowDown class="size-3.5" />
-					</span>
-				</Button>
+			<div class="flex items-center gap-3">
+				<Button href="#products" size="xl">See the products</Button>
+				<Button href="https://github.com/kanakkholwal" variant="outline" size="xl">GitHub</Button>
 			</div>
 		</div>
+	</div>
 
-		<div class="max-md:hidden">
-			<HeroCanvas />
-		</div>
+	<div class="enter mx-auto mt-14 w-full max-w-[1280px] px-2 md:mt-20 md:px-8">
+		<HeroDemo />
 	</div>
 </section>
 
@@ -56,24 +33,20 @@ import HeroCanvas from "./hero-canvas.svelte";
 	@media (prefers-reduced-motion: no-preference) {
 		.enter {
 			transition:
-				opacity var(--duration-enter) var(--ease-out),
-				transform var(--duration-enter) var(--ease-out);
+				opacity var(--duration-slow) var(--ease-out),
+				transform var(--duration-slow) var(--ease-out);
 		}
 		.enter:nth-child(2) {
-			transition-delay: 80ms;
+			transition-delay: 60ms;
 		}
 		.enter:nth-child(3) {
-			transition-delay: 160ms;
-		}
-		.enter:nth-child(4) {
-			transition-delay: 240ms;
+			transition-delay: 120ms;
 		}
 		@starting-style {
 			.enter {
 				opacity: 0;
-				transform: translateY(16px);
+				transform: translateY(12px);
 			}
 		}
 	}
-
 </style>

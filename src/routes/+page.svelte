@@ -23,35 +23,6 @@ const stands = [
 const title = "Developer tools that do their work on your machine";
 const description =
 	"Merge a PDF, record a demo, compile LaTeX, build your docs. Orbit, Recast, Glyphtex and Docvia each run in your browser tab, on your desktop or inside your build. From a small lab called Nexonauts.";
-
-let root: HTMLElement | null = $state(null);
-
-// Motion arrives on idle, after hydration, so the first paint never waits on it.
-$effect(() => {
-	const el = root;
-	if (!el) return;
-	let cleanup: (() => void) | undefined;
-	let cancelled = false;
-	const start = () => {
-		import("$lib/motion/home").then(({ mountHomeMotion }) => {
-			if (cancelled) return;
-			mountHomeMotion(el).then((fn) => {
-				if (cancelled) fn();
-				else cleanup = fn;
-			});
-		});
-	};
-	// A timeout is required: an idle callback with none can be starved for as long
-	// as the page stays busy, and the motion would never load at all.
-	const idle =
-		window.requestIdleCallback?.(start, { timeout: 1500 }) ?? window.setTimeout(start, 200);
-	return () => {
-		cancelled = true;
-		cleanup?.();
-		if (window.cancelIdleCallback) window.cancelIdleCallback(idle as number);
-		else window.clearTimeout(idle as number);
-	};
-});
 </script>
 
 <svelte:head>
@@ -70,14 +41,14 @@ $effect(() => {
 </svelte:head>
 
 <SiteFrame>
-	<div bind:this={root}>
+	<div>
 		<Hero />
 
 		<!-- A scroll target, nothing more. aria-labelledby pointed at an id that no longer
 		     exists, and aria-label on a generic div is ignored, so neither belongs here. -->
 		<div id="products">
 			{#each shippedProducts as product, i (product.slug)}
-				<ProductRow {product} index={i} flip={i % 2 === 1} />
+				<ProductRow {product} flip={i % 2 === 1} />
 			{/each}
 		</div>
 
@@ -86,12 +57,12 @@ $effect(() => {
 			class="mx-auto flex min-h-[90dvh] w-full max-w-page scroll-mt-20 flex-col justify-center px-4 py-20 sm:px-8 md:py-28 lg:px-10"
 			aria-labelledby="stands-title"
 		>
-			<div class="mb-12 md:mb-16" data-motion="head">
+			<div class="mb-12 md:mb-16">
 				<h2 id="stands-title" class="text-heading-lg font-medium lg:text-display">
 					Where this stands.
 				</h2>
 			</div>
-			<dl class="flex flex-col gap-12 md:gap-16" data-motion="stands">
+			<dl class="flex flex-col gap-12 md:gap-16">
 				{#each stands as item (item.lead)}
 					<div
 						class="grid gap-3 md:grid-cols-[minmax(0,18rem)_1fr] md:items-baseline md:gap-12"

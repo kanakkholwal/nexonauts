@@ -164,7 +164,7 @@
 
   --secondary-foreground: var(--foreground);
 
-  --accent: #2a78d6;
+  --accent: oklch(0.545 0.291 300);
 
   --accent-foreground: var(--accent-fg);
 
@@ -393,7 +393,7 @@
     oklch(72% 0.18 295) 100%
   );
 
-  --accent: oklch(80% 0.18 195);
+  --accent: oklch(0.74 0.14 300);
 
   --chart-1: #3987e5;
 
@@ -1448,7 +1448,7 @@ html {
     --secondary: var(--card);
     --secondary-foreground: var(--foreground);
     --muted: var(--card);
-    --accent: oklch(72% 0.18 195);
+    --accent: oklch(0.545 0.291 300);
     --accent-foreground: var(--accent-fg);
     --destructive: var(--danger);
     --destructive-foreground: oklch(99% 0 0);
@@ -1708,7 +1708,7 @@ html {
     --secondary: var(--card);
     --secondary-foreground: var(--foreground);
     --muted: var(--card);
-    --accent: oklch(72% 0.18 195);
+    --accent: oklch(0.545 0.291 300);
     --accent-foreground: var(--accent-fg);
     --destructive: var(--danger);
     --destructive-foreground: oklch(99% 0 0);
@@ -1862,7 +1862,7 @@ html {
     --foreground: oklch(96% 0 0);
     --card: #1c1c1c;
     --muted-foreground: oklch(62% 0 0);
-    --accent: oklch(80% 0.18 195);
+    --accent: oklch(0.74 0.14 300);
     --chart-1: #3987e5;
     --chart-2: #d95926;
     --chart-3: #199e70;
@@ -2218,7 +2218,6 @@ html {
   --primary-hover: color-mix(in oklab, var(--primary) 90%, var(--foreground));
   --segment: oklch(30% 0.004 265);
   --border-strong: oklch(100% 0 0 / 0.12);
-  --accent-fg: #151515;
   --neon: oklch(80% 0.22 145);
   --violet: oklch(68% 0.22 295);
   --danger: oklch(59.4% 0.1967 24.63);
