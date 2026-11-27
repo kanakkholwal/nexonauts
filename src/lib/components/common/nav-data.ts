@@ -43,7 +43,7 @@ export const menuGroups: MenuGroup[] = [
 		label: "Products",
 		href: "/#products",
 		items: productItems,
-		footer: { label: "All four on one page", href: "/#products", hint: "What each one does" }
+		footer: { label: "Every product on one page", href: "/#products", hint: "What each one does" }
 	},
 	{
 		label: "Resources",

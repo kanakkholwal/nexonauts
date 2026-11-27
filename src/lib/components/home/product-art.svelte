@@ -176,6 +176,15 @@ const tokens = [0, 1, 2];
 		{#each tokens as i (i)}
 			<rect x="106" y="86" width="9" height="9" rx="2.5" class="acc" data-i={i} />
 		{/each}
+	{:else if slug === "airlock"}
+		<!-- A chat window with a lock: the work stays on the machine. -->
+		<rect x="62" y="30" width="200" height="112" rx="10" class="lift" />
+		<rect x="58" y="26" width="200" height="112" rx="10" class="plate e draw" pathLength="1" />
+		<rect x="74" y="44" width="92" height="16" rx="8" class="acc-soft" />
+		<rect x="152" y="68" width="90" height="16" rx="8" class="bar" />
+		<rect x="74" y="92" width="116" height="16" rx="8" class="bar" />
+		<rect x="206" y="104" width="40" height="36" rx="10" class="acc" />
+		<path d="M218 104v-6a8 8 0 0 1 16 0v6" class="la draw" pathLength="1" />
 	{:else}
 		<!-- A design system read back: pick a section, the tokens and the spec fill in. -->
 		<rect x="30" y="28" width="264" height="128" rx="10" class="lift" />

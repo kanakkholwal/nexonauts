@@ -124,7 +124,7 @@ const linkClass =
 		id={panelId}
 		aria-hidden={!open}
 		class={cn(
-			"absolute top-full z-50 origin-top overflow-hidden rounded-card border border-border bg-popover",
+			"absolute top-full z-50 origin-top overflow-hidden rounded-3xl bg-popover shadow-(--overlay-shadow)",
 			"transition-[width,height,transform,opacity] duration-(--duration-ui) ease-(--ease-out) motion-reduce:transition-none",
 			open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
 		)}
@@ -145,28 +145,36 @@ const linkClass =
 				)}
 				inert={!isOpen}
 			>
-				<ul class="grid w-[32rem] grid-cols-2 gap-1 p-2">
-					{#each group.items as item (item.href)}
+				<ul class="grid w-[36rem] grid-cols-2 gap-2 p-2">
+					{#each group.items as item, n (item.href)}
 						{@const Icon = item.icon}
-						<li>
+						{@const featured = n === 0 && Boolean(item.slug) && group.items.length > 2}
+						<li class={cn(featured && "row-span-2")}>
 							<a
 								href={item.href}
 								target={item.external ? "_blank" : undefined}
 								rel={item.external ? "noopener noreferrer" : undefined}
 								onclick={closeNow}
 								aria-current={isCurrent(item.href) ? "page" : undefined}
-								class="flex gap-3 rounded-md p-3 transition-colors duration-(--duration-ui) hover:bg-muted aria-[current=page]:bg-muted motion-reduce:transition-none"
+								class={cn(
+									"flex h-full gap-3 rounded-2xl bg-foreground/[0.045] p-3 transition-colors duration-(--duration-ui) hover:bg-foreground/[0.08] aria-[current=page]:bg-foreground/[0.08] motion-reduce:transition-none",
+									featured && "flex-col"
+								)}
 							>
 								{#if item.slug}
 									<span
-										class="grid h-9 w-12 shrink-0 place-items-center overflow-clip rounded-sm border border-border bg-muted p-1"
-										style="--art-surface: var(--muted)"
+										class={cn(
+											"grid shrink-0 place-items-center overflow-clip rounded-xl bg-background p-1.5",
+											featured ? "h-32 w-full" : "h-10 w-14"
+										)}
 										aria-hidden="true"
 									>
 										<ProductArt slug={item.slug} />
 									</span>
 								{:else if Icon}
-									<Icon class="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+									<span class="grid size-9 shrink-0 place-items-center rounded-xl bg-background">
+										<Icon class="size-4 text-muted-foreground" aria-hidden="true" />
+									</span>
 								{/if}
 								<span class="min-w-0">
 									<span class="flex items-center gap-1 text-body-sm font-medium text-foreground">
@@ -188,7 +196,7 @@ const linkClass =
 					<a
 						href={group.footer.href}
 						onclick={closeNow}
-						class="group/cta flex items-center justify-between gap-4 border-t border-border bg-muted px-5 py-3 transition-colors duration-(--duration-ui) hover:bg-background motion-reduce:transition-none"
+						class="group/cta m-2 mt-0 flex items-center justify-between gap-4 rounded-2xl bg-foreground/[0.045] px-4 py-3 transition-colors duration-(--duration-ui) hover:bg-foreground/[0.08] motion-reduce:transition-none"
 					>
 						<span class="text-body-sm font-medium text-foreground">{group.footer.label}</span>
 						<span class="flex items-center gap-1.5 text-caption text-muted-foreground">
