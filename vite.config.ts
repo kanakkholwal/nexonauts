@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { docvia } from "@docvia/plugin-vite";
+import adapter from "@sveltejs/adapter-cloudflare";
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
@@ -15,9 +16,31 @@ const docviaRendererSvelteDist = fileURLToPath(
 );
 
 export default defineConfig({
-	plugins: [tailwindcss(), docviaPlugin, sveltekit()],
+	plugins: [
+		tailwindcss(),
+		docviaPlugin,
+		sveltekit({
+			adapter: adapter(),
+			version: {
+				name: `nexonauts-${process.env.GITHUB_SHA?.substring(0, 8) || "dev"}`
+			},
+			alias: {
+				"@/*": "./src/*",
+				"~/*": "./src/*",
+				"@root/*": "./*",
+				"src/*": "./src/*",
+				"data/*": "./data/*",
+				$lib: "src/lib"
+			}
+		})
+	],
 	resolve: {
 		alias: [
+			{ find: /^@\//, replacement: `${fileURLToPath(new URL("./src/", import.meta.url))}` },
+			{ find: /^~\//, replacement: `${fileURLToPath(new URL("./src/", import.meta.url))}` },
+			{ find: /^@root\//, replacement: `${fileURLToPath(new URL("./", import.meta.url))}` },
+			{ find: /^src\//, replacement: `${fileURLToPath(new URL("./src/", import.meta.url))}` },
+			{ find: /^data\//, replacement: `${fileURLToPath(new URL("./data/", import.meta.url))}` },
 			{
 				find: /^@docvia\/renderer-svelte$/,
 				replacement: docviaRendererSvelteDist
