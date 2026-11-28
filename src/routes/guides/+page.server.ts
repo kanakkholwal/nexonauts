@@ -10,7 +10,9 @@ type GuideFrontmatter = {
 };
 
 export const load: PageServerLoad = async () => {
-	const entries = docs.getPages().filter((p) => p.slugs[0] !== "learn");
+	const entries = docs
+		.getPages()
+		.filter((p) => !["learn", "packages", "templates"].includes(p.slugs[0]));
 
 	const pages = (
 		await Promise.all(

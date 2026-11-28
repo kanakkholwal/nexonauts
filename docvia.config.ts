@@ -10,7 +10,10 @@ export default defineConfig({
 	//   :::step                — gobyexample-style side-by-side: prose flows left,
 	//                             fenced code blocks float to the right column.
 	components: {
-		step: { path: "./src/lib/components/guides/step.svelte", hydrate: false }
+		step: { path: "./src/lib/components/guides/step.svelte", hydrate: false },
+		callout: { path: "./src/lib/components/docs/callout.svelte", hydrate: false },
+		cards: { path: "./src/lib/components/docs/cards.svelte", hydrate: false },
+		card: { path: "./src/lib/components/docs/card.svelte", hydrate: false }
 	},
 
 	renderer: createSvelteRenderer(),

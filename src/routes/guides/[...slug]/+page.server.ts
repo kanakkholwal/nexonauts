@@ -11,6 +11,10 @@ export const load: PageServerLoad = async ({ params }) => {
 		redirect(308, `/learn/${slugs.slice(1).join("/")}`);
 	}
 
+	if (slugs[0] === "packages" || slugs[0] === "templates") {
+		redirect(308, `/docs/${slugs.join("/")}`);
+	}
+
 	const page = await docs.getPage(slugs);
 	if (!page) error(404, "Guide not found");
 

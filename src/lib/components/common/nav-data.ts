@@ -69,10 +69,9 @@ export const menuGroups: MenuGroup[] = [
 			},
 			{
 				label: "Package docs",
-				href: "https://docs.nexonauts.com",
+				href: "/docs",
 				description: "References and architecture notes",
-				icon: IconFileText,
-				external: true
+				icon: IconFileText
 			}
 		]
 	}
@@ -91,9 +90,8 @@ export const sheetExtras: MenuItem[] = [
 	},
 	{
 		label: "Packages",
-		href: "https://docs.nexonauts.com",
+		href: "/docs/packages",
 		description: "What the products are built on",
-		icon: IconPackage,
-		external: true
+		icon: IconPackage
 	}
 ];

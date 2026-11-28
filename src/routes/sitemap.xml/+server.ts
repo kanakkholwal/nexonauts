@@ -52,6 +52,7 @@ export const GET: RequestHandler = async () => {
 		{ path: "/tos", date: now },
 		{ path: "/auth/sign-in", date: now },
 		{ path: "/dev-tools", date: now },
+		{ path: "/docs", date: now },
 		{ path: "/guides", date: now },
 		{ path: "/learn", date: now },
 		{ path: "/learn/go", date: now },
@@ -65,7 +66,11 @@ export const GET: RequestHandler = async () => {
 			const slugPath = p.slugs.join("/");
 			if (!slugPath) return null;
 			const path =
-				p.slugs[0] === "learn" ? `/learn/${p.slugs.slice(1).join("/")}` : `/guides/${slugPath}`;
+				p.slugs[0] === "learn"
+					? `/learn/${p.slugs.slice(1).join("/")}`
+					: p.slugs[0] === "packages" || p.slugs[0] === "templates"
+						? `/docs/${slugPath}`
+						: `/guides/${slugPath}`;
 			return { path, date: now };
 		})
 		.filter((p): p is { path: string; date: string } => p !== null);

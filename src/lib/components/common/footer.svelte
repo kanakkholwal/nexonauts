@@ -18,7 +18,7 @@ const groups: Group[] = [
 			{ title: "Lessons", href: "/learn" },
 			{ title: "Guides", href: "/guides" },
 			{ title: "Tools", href: "/dev-tools" },
-			{ title: "Docs", href: "https://docs.nexonauts.com", external: true }
+			{ title: "Docs", href: "/docs" }
 		]
 	},
 	{
@@ -26,7 +26,7 @@ const groups: Group[] = [
 		links: [
 			{ title: "About", href: "/about" },
 			{ title: "Contact", href: "/contact" },
-			{ title: "Packages", href: "https://docs.nexonauts.com", external: true },
+			{ title: "Packages", href: "/docs/packages" },
 			{ title: "GitHub", href: appConfig.socials.github, external: true }
 		]
 	}
