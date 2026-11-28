@@ -7,7 +7,6 @@ import Loader2 from "@tabler/icons-svelte/icons/loader-2";
 import Package from "@tabler/icons-svelte/icons/package";
 import RefreshCw from "@tabler/icons-svelte/icons/refresh";
 import Scissors from "@tabler/icons-svelte/icons/scissors";
-import Upload from "@tabler/icons-svelte/icons/upload";
 import JSZip from "jszip";
 import { PDFArray, PDFDict, PDFDocument, PDFName, PDFNumber } from "pdf-lib";
 import { Alert, AlertDescription, AlertTitle } from "$lib/components/ui/alert";
@@ -15,6 +14,7 @@ import { Badge } from "$lib/components/ui/badge";
 import { Button } from "$lib/components/ui/button";
 import { Progress } from "$lib/components/ui/progress";
 import { ScrollArea } from "$lib/components/ui/scroll-area";
+import ToolDropzone from "./tool-dropzone.svelte";
 import ToolShell from "./tool-shell.svelte";
 
 type PDFResult = {
@@ -27,7 +27,6 @@ let pdfFiles = $state<PDFResult[]>([]);
 let zipState = $state<{ state: number; result?: string; size?: number }>({ state: -1 });
 let processDone = $state(0);
 let error = $state<string | null>(null);
-let isDragover = $state(false);
 
 async function stripPdf(bytes: ArrayBuffer) {
 	try {
@@ -78,18 +77,17 @@ async function zipFiles(files: PDFResult[]) {
 	};
 }
 
-async function onFilesSelected(files: FileList | null) {
+async function onFilesSelected(files: File[]) {
 	error = null;
 	processDone = 0.1;
 	pdfFiles = [];
 	zipState = { state: -1 };
-	if (!files || files.length === 0) return;
+	if (files.length === 0) return;
 
 	const newPdfFiles: PDFResult[] = [];
 
 	for (let i = 0; i < files.length; i++) {
-		const file = files.item(i);
-		if (!file) continue;
+		const file = files[i];
 
 		newPdfFiles.push({
 			id: `${i}-${file.lastModified}`,
@@ -132,14 +130,6 @@ function resetProcess() {
 	error = null;
 	pdfFiles = [];
 	zipState = { state: -1 };
-}
-
-function onDrop(event: DragEvent) {
-	event.preventDefault();
-	isDragover = false;
-	const dataTransfer = event.dataTransfer;
-	if (!dataTransfer?.files?.length) return;
-	void onFilesSelected(dataTransfer.files);
 }
 
 const processedCount = $derived(pdfFiles.filter((file) => file.result).length);
@@ -239,48 +229,7 @@ const processedCount = $derived(pdfFiles.filter((file) => file.result).length);
 			{:else}
 				<div class="space-y-6">
 					{#if processDone === 0}
-						<label
-							class={`relative flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-[border-color,background-color] duration-200 ${
-								isDragover
-									? "border-primary bg-primary/10"
-									: "border-border-control bg-muted hover:border-foreground hover:bg-muted"
-							}`}
-							ondragover={(event) => {
-								event.preventDefault();
-								isDragover = true;
-							}}
-							ondragenter={(event) => {
-								event.preventDefault();
-								isDragover = true;
-							}}
-							ondragleave={() => (isDragover = false)}
-							ondrop={onDrop}
-						>
-							<input
-								type="file"
-								class="hidden"
-								accept="application/pdf,.pdf"
-								multiple
-								onchange={(event) => void onFilesSelected(event.currentTarget.files)}
-							/>
-
-							<div class="relative z-10 flex flex-col items-center gap-4">
-								<div class={`rounded-full p-4 transition-colors duration-300 ${
-									isDragover
-										? "bg-background text-primary"
-										: "border border-border bg-background text-muted-foreground shadow-sm"
-								}`}>
-									<Upload class="size-8" />
-								</div>
-								<div class="space-y-1">
-									<p class="text-lg font-semibold text-foreground">
-										{isDragover ? "Drop files here" : "Click or drag PDF files here"}
-									</p>
-									<p class="text-body-sm text-muted-foreground">Supports multiple PDF files</p>
-								</div>
-								<Button variant="secondary" class="pointer-events-none mt-4">Select Files</Button>
-							</div>
-						</label>
+						<ToolDropzone accept="application/pdf,.pdf" onFiles={onFilesSelected} />
 					{:else}
 						<div class="space-y-6 px-4 py-12">
 							<div class="space-y-2">

@@ -4,11 +4,12 @@ import Download from "@tabler/icons-svelte/icons/download";
 import Loader2 from "@tabler/icons-svelte/icons/loader-2";
 import ImageIcon from "@tabler/icons-svelte/icons/photo";
 import RefreshCw from "@tabler/icons-svelte/icons/refresh";
-import Upload from "@tabler/icons-svelte/icons/upload";
 import { toast } from "svelte-sonner";
 import { Badge } from "$lib/components/ui/badge";
 import { Button } from "$lib/components/ui/button";
 import * as Card from "$lib/components/ui/card";
+import { formatBytes } from "$lib/format";
+import ToolDropzone from "./tool-dropzone.svelte";
 import ToolShell from "./tool-shell.svelte";
 
 type ProcessedImage = {
@@ -22,15 +23,7 @@ type ProcessedImage = {
 };
 
 let images = $state<ProcessedImage[]>([]);
-let isDragover = $state(false);
 let isProcessing = $state(false);
-
-function formatFileSize(sizeInBytes: number): string {
-	const kb = 1024;
-	const mb = kb * 1024;
-	if (sizeInBytes >= mb) return `${(sizeInBytes / mb).toFixed(2)} MB`;
-	return `${(sizeInBytes / kb).toFixed(2)} KB`;
-}
 
 function loadImage(url: string): Promise<HTMLImageElement> {
 	return new Promise((resolve, reject) => {
@@ -99,14 +92,10 @@ async function processFile(file: File) {
 	}
 }
 
-async function handleFiles(fileList: FileList | null) {
-	if (!fileList || fileList.length === 0) return;
+async function handleFiles(files: File[]) {
 	isProcessing = true;
 
-	for (const file of Array.from(fileList)) {
-		if (!file.type.startsWith("image/")) continue;
-		await processFile(file);
-	}
+	for (const file of files) await processFile(file);
 
 	isProcessing = false;
 }
@@ -127,12 +116,6 @@ function removeImage(id: number) {
 	}
 	images = images.filter((image) => image.id !== id);
 }
-
-function onDrop(event: DragEvent) {
-	event.preventDefault();
-	isDragover = false;
-	void handleFiles(event.dataTransfer?.files ?? null);
-}
 </script>
 
 <ToolShell
@@ -146,39 +129,7 @@ function onDrop(event: DragEvent) {
 	onClear={clearAll}
 >
 	<div class="space-y-8">
-		<label
-			class={`relative flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition-[border-color,background-color] duration-200 ${
-				isDragover
-					? "border-primary bg-primary/5"
-					: "border-border-control bg-card hover:border-primary hover:bg-muted"
-			}`}
-			ondragover={(event) => {
-				event.preventDefault();
-				isDragover = true;
-			}}
-			ondragleave={() => (isDragover = false)}
-			ondrop={onDrop}
-		>
-			<input
-				type="file"
-				accept="image/*,.png,.jpg,.jpeg,.bmp,.gif"
-				multiple
-				class="hidden"
-				onchange={(event) => void handleFiles(event.currentTarget.files)}
-			/>
-
-			<div class="space-y-4">
-				<div class={`mx-auto flex h-16 w-16 items-center justify-center rounded-full ${isDragover ? "bg-background text-primary" : "bg-muted text-muted-foreground"}`}>
-					<Upload class="size-8" />
-				</div>
-				<div class="space-y-1">
-					<p class="text-lg font-semibold text-foreground">
-						{isDragover ? "Drop images here" : "Click or drag images here"}
-					</p>
-					<p class="text-body-sm text-muted-foreground">Supports JPG, PNG, BMP, and GIF</p>
-				</div>
-			</div>
-		</label>
+		<ToolDropzone accept="image/*" onFiles={handleFiles} />
 
 		{#if images.length > 0}
 			<div class="flex items-center justify-between border-b border-border pb-4">
@@ -228,7 +179,7 @@ function onDrop(event: DragEvent) {
 								<div class="min-w-0 space-y-1">
 									<h4 class="truncate text-body-sm font-medium" title={img.name}>{img.name}</h4>
 									<p class="text-xs text-muted-foreground">
-										Original: {formatFileSize(img.originalSize)}
+										Original: {formatBytes(img.originalSize)}
 									</p>
 								</div>
 								<Badge variant={img.processing ? "outline" : img.failed ? "destructive" : "default"}>

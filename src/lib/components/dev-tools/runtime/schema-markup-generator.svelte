@@ -1,9 +1,5 @@
-<!-- @migration-task Error while migrating Svelte code: Can only bind to an Identifier or MemberExpression or a `{get, set}` pair
-https://svelte.dev/e/bind_invalid_expression -->
 <script lang="ts">
 import Braces from "@tabler/icons-svelte/icons/braces";
-import Check from "@tabler/icons-svelte/icons/check";
-import Copy from "@tabler/icons-svelte/icons/copy";
 import FileText from "@tabler/icons-svelte/icons/file-text";
 import Globe from "@tabler/icons-svelte/icons/globe";
 import MapIcon from "@tabler/icons-svelte/icons/map";
@@ -13,8 +9,8 @@ import Settings2 from "@tabler/icons-svelte/icons/settings-2";
 import ShoppingBag from "@tabler/icons-svelte/icons/shopping-bag";
 import Trash2 from "@tabler/icons-svelte/icons/trash";
 import User from "@tabler/icons-svelte/icons/user";
-import { toast } from "svelte-sonner";
 import { Button } from "$lib/components/ui/button";
+import { CodeBlock } from "$lib/components/ui/code-block";
 import { Input } from "$lib/components/ui/input";
 import { Label } from "$lib/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "$lib/components/ui/radio-group";
@@ -119,7 +115,6 @@ const COMMON_CURRENCIES = [
 ];
 
 let activeTab = $state("website");
-let copied = $state(false);
 
 let website = $state<WebsiteState>({
 	name: "",
@@ -340,13 +335,6 @@ const code = $derived.by(() => {
 	}
 });
 
-async function handleCopy() {
-	await navigator.clipboard.writeText(code);
-	copied = true;
-	toast.success("Schema markup copied");
-	setTimeout(() => (copied = false), 2000);
-}
-
 function resetAll() {
 	website = { name: "", alternateName: "", url: "", searchQuery: "", queryString: "" };
 	breadcrumbs = [{ name: "", url: "", image: "" }];
@@ -421,25 +409,25 @@ function removeBreadcrumb(index: number) {
 	<div class="grid items-start gap-8 lg:grid-cols-12">
 		<div class="space-y-6 lg:col-span-7">
 			<Tabs.Root bind:value={activeTab} class="w-full">
-				<div class="overflow-x-auto pb-2">
-					<Tabs.List class="h-auto justify-start gap-2 bg-transparent p-0">
-						<Tabs.Trigger value="website" class="rounded-full border data-[state=inactive]:bg-background">
+				<div class="pb-2">
+					<Tabs.List class="overflow-x-auto">
+						<Tabs.Trigger value="website">
 							<Globe class="mr-2 size-4" />
 							Website
 						</Tabs.Trigger>
-						<Tabs.Trigger value="breadcrumbs" class="rounded-full border data-[state=inactive]:bg-background">
+						<Tabs.Trigger value="breadcrumbs">
 							<MapIcon class="mr-2 size-4" />
 							Breadcrumbs
 						</Tabs.Trigger>
-						<Tabs.Trigger value="person" class="rounded-full border data-[state=inactive]:bg-background">
+						<Tabs.Trigger value="person">
 							<User class="mr-2 size-4" />
 							Person
 						</Tabs.Trigger>
-						<Tabs.Trigger value="article" class="rounded-full border data-[state=inactive]:bg-background">
+						<Tabs.Trigger value="article">
 							<FileText class="mr-2 size-4" />
 							Article
 						</Tabs.Trigger>
-						<Tabs.Trigger value="product" class="rounded-full border data-[state=inactive]:bg-background">
+						<Tabs.Trigger value="product">
 							<ShoppingBag class="mr-2 size-4" />
 							Product
 						</Tabs.Trigger>
@@ -804,42 +792,13 @@ function removeBreadcrumb(index: number) {
 		</div>
 
 		<div class="space-y-4 lg:col-span-5 lg:sticky lg:top-8">
-			<div class="flex items-center justify-between">
-				<h3
-					class="flex items-center gap-2 text-body-sm font-semibold tracking-wider text-muted-foreground uppercase"
-				>
-					<Settings2 class="size-4" />
-					JSON-LD Preview
-				</h3>
-				<Button
-					size="sm"
-					variant="outline"
-					onclick={handleCopy}
-					class="h-8 gap-2 bg-background/50 text-xs hover:bg-background"
-				>
-					{#if copied}
-						<Check class="size-3 text-success" />
-						Copied
-					{:else}
-						<Copy class="size-3" />
-						Copy Code
-					{/if}
-				</Button>
-			</div>
-
-			<div class="relative overflow-hidden rounded-xl border border-border bg-paper">
-				<div
-					class="absolute top-0 right-0 left-0 flex h-10 items-center gap-2 border-b border-border bg-paper px-4"
-				>
-					<div class="size-3 rounded-full bg-destructive/10"></div>
-					<div class="size-3 rounded-full bg-yellow-500/80"></div>
-					<div class="size-3 rounded-full bg-success/15"></div>
-				</div>
-				<pre
-					class="max-h-[calc(100vh-200px)] overflow-auto pt-12 pb-4 pr-4 pl-4 font-mono text-xs leading-relaxed text-foreground"><code
-						>{code}</code
-					></pre>
-			</div>
+			<h3
+				class="flex items-center gap-2 text-body-sm font-semibold tracking-wider text-muted-foreground uppercase"
+			>
+				<Settings2 class="size-4" />
+				JSON-LD preview
+			</h3>
+			<CodeBlock {code} language="html" filename="schema.html" maxHeight="calc(100vh - 14rem)" />
 
 			<div class="rounded-lg border border-primary/10 bg-primary/5 p-4 text-body-sm text-muted-foreground">
 				<p>
