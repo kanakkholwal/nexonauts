@@ -1,7 +1,15 @@
 <script lang="ts">
-import ArrowLeft from "@tabler/icons-svelte/icons/arrow-left";
 import type { Snippet } from "svelte";
 import { Container } from "$lib/components/surfaces";
+import { Badge } from "$lib/components/ui/badge";
+import {
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator
+} from "$lib/components/ui/breadcrumb";
 import { Button } from "$lib/components/ui/button";
 import type { IconComponent } from "$lib/icon";
 import { cn } from "$lib/utils";
@@ -42,17 +50,17 @@ const GlyphComponent = $derived(!isStringIcon && icon ? (icon as IconComponent) 
 <div class={cn("relative w-full", className)}>
 	<div class="border-b border-border">
 		<Container class="pt-28 pb-10 md:pt-32 md:pb-12">
-			<a
-				href="/dev-tools"
-				class="ease-fluid inline-flex items-center gap-1.5 text-body-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-			>
-				<ArrowLeft class="size-3.5" />
-				All tools
-			</a>
+			<Breadcrumb>
+				<BreadcrumbList>
+					<BreadcrumbItem><BreadcrumbLink href="/dev-tools">Dev tools</BreadcrumbLink></BreadcrumbItem>
+					<BreadcrumbSeparator />
+					<BreadcrumbItem><BreadcrumbPage>{title}</BreadcrumbPage></BreadcrumbItem>
+				</BreadcrumbList>
+			</Breadcrumb>
 
 			<div class="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
 				<div class="max-w-xl">
-					<span class="inline-flex items-center gap-2 text-body-sm font-medium text-foreground">
+					<Badge variant="outline" class="gap-1.5">
 						{#if iconSnippet}
 							<span class="[&_svg]:size-4 [&_svg]:text-muted-foreground">
 								{@render iconSnippet()}
@@ -63,7 +71,7 @@ const GlyphComponent = $derived(!isStringIcon && icon ? (icon as IconComponent) 
 							<GlyphComponent class="size-4 text-muted-foreground" />
 						{/if}
 						{category}
-					</span>
+					</Badge>
 
 					<h1 class="mt-4 text-balance text-heading text-foreground md:text-heading-lg">
 						{title}
@@ -73,9 +81,9 @@ const GlyphComponent = $derived(!isStringIcon && icon ? (icon as IconComponent) 
 					</p>
 
 					{#if tags?.length}
-						<p class="mt-4 flex flex-wrap gap-x-2 font-mono text-caption text-muted-foreground">
+						<p class="mt-4 flex flex-wrap gap-1.5">
 							{#each tags as tag (tag)}
-								<span>{tag}</span>
+								<Badge variant="secondary" size="sm">{tag}</Badge>
 							{/each}
 						</p>
 					{/if}

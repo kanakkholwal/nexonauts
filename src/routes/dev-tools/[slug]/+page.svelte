@@ -1,12 +1,29 @@
 <script lang="ts">
-import ArrowLeft from "@tabler/icons-svelte/icons/arrow-left";
 import ArrowRight from "@tabler/icons-svelte/icons/arrow-right";
+import IconHammer from "@tabler/icons-svelte/icons/hammer";
 import { appConfig } from "@/project.config";
 import { hasRuntimeDevTool, runtimeDevToolComponents } from "$lib/components/dev-tools/runtime";
 import { Container, Section, SectionLabel } from "$lib/components/surfaces";
+import { Badge } from "$lib/components/ui/badge";
+import {
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	BreadcrumbPage,
+	BreadcrumbSeparator
+} from "$lib/components/ui/breadcrumb";
 import { Button } from "$lib/components/ui/button";
-import { cn } from "$lib/utils";
+import {
+	Empty,
+	EmptyContent,
+	EmptyDescription,
+	EmptyHeader,
+	EmptyMedia,
+	EmptyTitle
+} from "$lib/components/ui/empty";
 import { categoryIcon } from "../icons";
+import ToolTile from "../tool-tile.svelte";
 import { devTools } from "../tools";
 
 let { data } = $props();
@@ -38,42 +55,41 @@ const canonical = $derived(`${appConfig.url}/dev-tools/${data.tool.slug}`);
 {#if ToolComponent}
 	<ToolComponent />
 {:else}
-	<!-- No interactive implementation yet. Say so plainly rather than dressing a
-	     migration note up as two cards of content. -->
 	{@const Icon = categoryIcon(data.tool.category)}
 	<div class="border-b border-border">
 		<Container class="pt-28 pb-10 md:pt-32 md:pb-12">
-			<a
-				href="/dev-tools"
-				class="inline-flex items-center gap-1.5 text-body-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
-			>
-				<ArrowLeft class="size-3.5" />
-				All tools
-			</a>
+			<Breadcrumb>
+				<BreadcrumbList>
+					<BreadcrumbItem><BreadcrumbLink href="/dev-tools">Dev tools</BreadcrumbLink></BreadcrumbItem>
+					<BreadcrumbSeparator />
+					<BreadcrumbItem><BreadcrumbPage>{data.tool.title}</BreadcrumbPage></BreadcrumbItem>
+				</BreadcrumbList>
+			</Breadcrumb>
 
 			<div class="mt-6 max-w-xl">
-				<SectionLabel icon={Icon} label={data.tool.category} />
+				<Badge variant="outline" class="gap-1.5"><Icon class="size-3.5" />{data.tool.category}</Badge>
 				<h1 class="mt-4 text-balance text-heading text-foreground md:text-heading-lg">
 					{data.tool.title}
 				</h1>
-				<p class="mt-3 text-pretty text-body-lg text-muted-foreground">
-					{data.tool.description}
-				</p>
+				<p class="mt-3 text-pretty text-body-lg text-muted-foreground">{data.tool.description}</p>
 			</div>
 		</Container>
 	</div>
 
 	<Container class="py-16 md:py-20">
-		<div class="max-w-xl">
-			<p class="text-body text-foreground">This one is not built yet.</p>
-			<p class="mt-3 text-body-sm text-muted-foreground">
-				The catalogue entry is live, the browser implementation is not. Tools here run entirely on
-				your machine, which means each needs its own rewrite rather than a framework translation.
-			</p>
-			<Button href="/dev-tools" variant="outline" size="sm" class="mt-6">
-				Back to all tools
-			</Button>
-		</div>
+		<Empty variant="outline">
+			<EmptyHeader>
+				<EmptyMedia variant="icon"><IconHammer aria-hidden="true" /></EmptyMedia>
+				<EmptyTitle>This one is not built yet</EmptyTitle>
+				<EmptyDescription>
+					The catalogue entry is live, the browser implementation is not. Each tool runs entirely on
+					your machine, so each needs its own rewrite.
+				</EmptyDescription>
+			</EmptyHeader>
+			<EmptyContent>
+				<Button href="/dev-tools" variant="outline" size="sm">Back to all tools</Button>
+			</EmptyContent>
+		</Empty>
 	</Container>
 {/if}
 
@@ -86,28 +102,11 @@ const canonical = $derived(`${appConfig.url}/dev-tools/${data.tool.slug}`);
 		</Container>
 
 		<Container>
-			<div class="grid grid-cols-1 gap-px border-y border-border bg-border sm:grid-cols-3">
+			<ul class="grid grid-cols-1 gap-px border-y border-border bg-border sm:grid-cols-3">
 				{#each related as tool (tool.slug)}
-					{@const Icon = categoryIcon(tool.category)}
-					<a
-						href="/dev-tools/{tool.slug}"
-						class={cn(
-							"group flex flex-col bg-background px-6 py-8 transition-colors duration-(--duration-ui) ease-(--ease-out) motion-reduce:transition-none",
-							"hover:bg-paper focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-						)}
-					>
-						<div class="flex items-center justify-between">
-							<Icon class="size-5 text-muted-foreground" />
-							<ArrowRight
-								class="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-							/>
-						</div>
-						<p class="mt-6 text-caption text-muted-foreground">{tool.category}</p>
-						<h2 class="mt-1 font-heading text-body font-medium text-foreground">{tool.title}</h2>
-						<p class="mt-2 text-body-sm text-muted-foreground">{tool.description}</p>
-					</a>
+					<ToolTile {tool} />
 				{/each}
-			</div>
+			</ul>
 		</Container>
 
 		<Container class="py-10">
