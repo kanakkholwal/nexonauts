@@ -39,6 +39,15 @@ const filtered = $derived(
 const countFor = (category: string) =>
 	category === "All" ? devTools.length : devTools.filter((t) => t.category === category).length;
 
+// Grouped by category only while nothing narrows the list; a filtered list is one run.
+const groups = $derived(
+	activeCategory === "All" && query.trim() === ""
+		? devToolCategories
+				.filter((c) => c !== "All")
+				.map((category) => ({ category, tools: filtered.filter((t) => t.category === category) }))
+		: [{ category: "", tools: filtered }]
+);
+
 const filtering = $derived(query.trim() !== "" || activeCategory !== "All");
 const seamLabel = $derived(
 	filtering ? `${filtered.length} of ${devTools.length} tools` : `${devTools.length} tools`
@@ -77,7 +86,7 @@ const description =
 	</div>
 </PageHero>
 
-<section class="relative isolate bg-background pt-16 md:pt-24">
+<section class="relative isolate bg-background pt-16 pb-16 md:pt-24 md:pb-24">
 	<!-- The seam the homepage uses between two surfaces, carrying the live count. -->
 	<div class="pointer-events-none absolute inset-x-0 top-0 hidden md:block">
 		<NotchedShelf fill="text-muted" align="start">
@@ -110,15 +119,24 @@ const description =
 			</EmptyContent>
 		</Empty>
 	{:else}
-		<!-- Hairline cells on the page column: the gap is the border, so no cell carries a box. -->
-		<div class="mx-auto w-full max-w-page px-5 sm:px-10 lg:px-14">
-			<ul
-				class="grid grid-cols-1 gap-px border-y border-border bg-border sm:grid-cols-2 lg:grid-cols-3"
-			>
-			{#each filtered as tool, i (tool.slug)}
-				<ToolTile {tool} index={i} />
+		<div class="mx-auto w-full max-w-page space-y-14 px-5 sm:px-10 lg:px-14">
+			{#each groups as group (group.category)}
+				<div>
+					{#if group.category}
+						<h2
+							class="mb-4 flex items-baseline gap-3 font-mono text-caption tracking-wider text-muted-foreground uppercase"
+						>
+							{group.category}
+							<span class="tabular-nums opacity-65">{group.tools.length}</span>
+						</h2>
+					{/if}
+					<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+						{#each group.tools as tool, i (tool.slug)}
+							<ToolTile {tool} index={i} />
+						{/each}
+					</ul>
+				</div>
 			{/each}
-			</ul>
 
 			<p class="py-6 font-mono text-caption text-muted-foreground">
 				Every one of them runs in your browser. Nothing you open here is uploaded.

@@ -5,11 +5,14 @@ export type DevTool = {
 	category: string;
 	tags: string[];
 	icon?: string;
+	/** A one-line before and after, shown on the card. */
+	sample: { from: string; to: string };
 };
 
 export const devTools: DevTool[] = [
 	{
 		slug: "pdf-stripper",
+		sample: { from: "report.pdf, 48 pages", to: "stripped-report.pdf, 12 pages" },
 		title: "PDF Page Stripper",
 		description:
 			"Remove specific pages from a PDF, entirely in your browser. Powered by pdf-lib, no uploads.",
@@ -18,6 +21,7 @@ export const devTools: DevTool[] = [
 	},
 	{
 		slug: "image-to-webp-convertor",
+		sample: { from: "photo.png, 2.4 MB", to: "photo.webp, 610 KB" },
 		title: "Image → WebP Convertor",
 		description:
 			"Convert PNG/JPEG to WebP locally. Adjust quality and download, no server round-trips.",
@@ -26,6 +30,7 @@ export const devTools: DevTool[] = [
 	},
 	{
 		slug: "schema-markup-generator",
+		sample: { from: "Article, author, date", to: '{ "@type": "Article" }' },
 		title: "Schema Markup Generator",
 		description: "Build JSON-LD structured data for SEO-friendly pages.",
 		category: "SEO",
@@ -33,6 +38,7 @@ export const devTools: DevTool[] = [
 	},
 	{
 		slug: "meta-tag-generator",
+		sample: { from: "Title and description", to: '<meta property="og:title" />' },
 		title: "Meta Tag Generator",
 		description: "Compose Open Graph + Twitter card meta tags from a few inputs.",
 		category: "SEO",
@@ -40,6 +46,7 @@ export const devTools: DevTool[] = [
 	},
 	{
 		slug: "html-minifier-and-prettifier",
+		sample: { from: "<div> <p>Hi</p> </div>", to: "<div><p>Hi</p></div>" },
 		title: "HTML Minifier / Prettifier",
 		description: "Toggle between compact and human-readable HTML.",
 		category: "Web Tools",
@@ -47,6 +54,7 @@ export const devTools: DevTool[] = [
 	},
 	{
 		slug: "html-parser-tool",
+		sample: { from: "<b>Hi</b>", to: "&lt;b&gt;Hi&lt;/b&gt;" },
 		title: "HTML Parser",
 		description: "Parse and inspect HTML element trees.",
 		category: "Web Tools",
@@ -54,6 +62,7 @@ export const devTools: DevTool[] = [
 	},
 	{
 		slug: "json-minifier-tool",
+		sample: { from: '{ "a": 1, "b": 2 }', to: '{"a":1,"b":2}' },
 		title: "JSON Minifier",
 		description: "Compact JSON by stripping whitespace; reduce payload size for APIs.",
 		category: "Web Tools",
@@ -61,6 +70,7 @@ export const devTools: DevTool[] = [
 	},
 	{
 		slug: "css-minifier-and-prettifier",
+		sample: { from: "a { color: red; }", to: "a{color:red}" },
 		title: "CSS Minifier / Prettifier",
 		description: "Collapse or expand stylesheets between minified and readable forms.",
 		category: "Web Tools",
@@ -68,6 +78,7 @@ export const devTools: DevTool[] = [
 	},
 	{
 		slug: "html-to-jsx-convertor",
+		sample: { from: '<div class="x">', to: '<div className="x">' },
 		title: "HTML → JSX Convertor",
 		description: "Rewrite HTML attributes (class, for, etc.) as React-compatible JSX.",
 		category: "Web Tools",

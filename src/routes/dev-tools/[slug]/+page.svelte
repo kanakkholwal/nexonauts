@@ -106,7 +106,7 @@ const canonical = $derived(`${appConfig.url}/dev-tools/${data.tool.slug}`);
 		</Container>
 
 		<Container>
-			<ul class="grid grid-cols-1 gap-px border-y border-border bg-border sm:grid-cols-3">
+			<ul class="grid grid-cols-1 gap-4 sm:grid-cols-3">
 				{#each related as tool (tool.slug)}
 					<ToolTile {tool} />
 				{/each}

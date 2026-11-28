@@ -1,73 +1,59 @@
 <script lang="ts">
-import ArrowRight from "@tabler/icons-svelte/icons/arrow-right";
+import ArrowUpRight from "@tabler/icons-svelte/icons/arrow-up-right";
 import { Badge } from "$lib/components/ui/badge";
+import { Card } from "$lib/components/ui/card";
 import { categoryIcon } from "./icons";
 import type { DevTool } from "./tools";
 
 type Props = {
 	tool: DevTool;
-	/** Zero-based position. Shows the ghost numeral and staggers the entrance. */
+	/** Position in the grid. Staggers the entrance; omit for no animation delay. */
 	index?: number;
 };
 
-let { tool, index }: Props = $props();
+let { tool, index = 0 }: Props = $props();
 const Icon = $derived(categoryIcon(tool.category));
 </script>
 
-<li
-	class="tile relative isolate overflow-clip bg-background"
-	style={index === undefined ? undefined : `--i: ${Math.min(index, 8)}`}
->
+<li class="tile" style="--i: {Math.min(index, 8)}">
 	<a
 		href="/dev-tools/{tool.slug}"
-		class="group flex h-full flex-col px-5 py-9 transition-colors duration-(--duration-ui) ease-(--ease-out) hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none sm:px-7"
+		class="group block h-full rounded-2xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 	>
-		{#if index !== undefined}
-			<span class="ghost" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-		{/if}
+		<!-- Framed card: a grey rim holding a page-coloured well, the same step the homepage tiles use. -->
+		<Card variant="secondary" interactive class="h-full gap-0 p-1.5 py-1.5">
+			<div class="rounded-xl bg-background p-4">
+				<div class="flex items-center justify-between gap-3">
+					<Badge variant="secondary" class="gap-1.5">
+						<Icon class="size-3.5" aria-hidden="true" />
+						{tool.category}
+					</Badge>
+					<ArrowUpRight
+						class="size-4 text-muted-foreground transition-[color,transform] duration-(--duration-ui) ease-(--ease-out) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground motion-reduce:transition-none"
+						aria-hidden="true"
+					/>
+				</div>
 
-		<div class="flex items-center justify-between">
-			<span
-				class="grid size-10 place-items-center rounded-md border border-border text-foreground"
-				aria-hidden="true"
-			>
-				<Icon class="size-4.5" />
-			</span>
-			<ArrowRight
-				class="size-4 text-muted-foreground transition-transform duration-(--duration-ui) ease-(--ease-out) group-hover:translate-x-0.5 motion-reduce:transition-none"
-				aria-hidden="true"
-			/>
-		</div>
+				<div class="mt-5 space-y-1 rounded-lg bg-muted p-3 font-mono text-caption leading-snug">
+					<p class="truncate text-muted-foreground">{tool.sample.from}</p>
+					<p class="truncate text-foreground"><span aria-hidden="true">→ </span>{tool.sample.to}</p>
+				</div>
+			</div>
 
-		<p class="mt-7 font-mono text-caption tracking-wider text-muted-foreground uppercase">
-			{tool.category}
-		</p>
-		<h2 class="mt-2 font-heading text-body-lg font-medium text-foreground">{tool.title}</h2>
-		<p class="mt-2 text-body-sm text-pretty text-muted-foreground">{tool.description}</p>
-
-		<p class="mt-auto flex flex-wrap gap-1.5 pt-8">
-			{#each tool.tags as tag (tag)}
-				<Badge variant="outline" size="sm">{tag}</Badge>
-			{/each}
-		</p>
+			<div class="flex flex-1 flex-col px-3 pt-4 pb-3">
+				<h2 class="font-heading text-body-lg font-medium text-foreground">{tool.title}</h2>
+				<p class="mt-1.5 text-body-sm text-pretty text-muted-foreground">{tool.description}</p>
+				<p class="mt-auto flex flex-wrap gap-1.5 pt-4">
+					{#each tool.tags as tag (tag)}
+						<Badge variant="outline" size="sm">{tag}</Badge>
+					{/each}
+				</p>
+			</div>
+		</Card>
 	</a>
 </li>
 
 <style>
-	/* The chapter numeral from the homepage, at cell scale. */
-	.ghost {
-		position: absolute;
-		right: -0.06em;
-		bottom: -0.3em;
-		z-index: -1;
-		font-family: var(--font-heading);
-		font-size: 8.5rem;
-		font-weight: 500;
-		line-height: 1;
-		color: color-mix(in srgb, var(--foreground) 4%, transparent);
-		user-select: none;
-	}
-
 	/* Entrance without a hidden resting state: with no JS the grid simply sits. */
 	@media (prefers-reduced-motion: no-preference) {
 		.tile {
