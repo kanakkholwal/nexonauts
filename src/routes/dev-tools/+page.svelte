@@ -1,8 +1,9 @@
 <script lang="ts">
 import MagnifyingGlass from "@tabler/icons-svelte/icons/search";
 import { appConfig } from "@/project.config";
-import { PageHero } from "$lib/components/site";
+import { Badge } from "$lib/components/ui/badge";
 import { Button } from "$lib/components/ui/button";
+import { Card } from "$lib/components/ui/card";
 import {
 	Empty,
 	EmptyContent,
@@ -14,6 +15,7 @@ import {
 import { NotchedShelf } from "$lib/components/ui/notched-shelf";
 import { SearchInput } from "$lib/components/ui/search-input";
 import { ToggleGroup, ToggleGroupItem } from "$lib/components/ui/toggle-group";
+import { categoryIcon } from "./icons";
 import ToolTile from "./tool-tile.svelte";
 import { devToolCategories, devTools } from "./tools";
 
@@ -53,6 +55,16 @@ const seamLabel = $derived(
 	filtering ? `${filtered.length} of ${devTools.length} tools` : `${devTools.length} tools`
 );
 
+const HERO_SAMPLES = [
+	"json-minifier-tool",
+	"image-to-webp-convertor",
+	"html-to-jsx-convertor",
+	"meta-tag-generator"
+];
+const heroSamples = HERO_SAMPLES.map((slug) => devTools.find((t) => t.slug === slug)).filter(
+	(t): t is (typeof devTools)[number] => t !== undefined
+);
+
 const title = "Dev tools · Nexonauts";
 const description =
 	"Single purpose browser utilities for the small jobs that interrupt real work. Each one runs in the page.";
@@ -66,25 +78,63 @@ const description =
 	<meta property="og:description" content={description} />
 </svelte:head>
 
-<PageHero
-	eyebrow="Dev tools"
-	title="Small jobs, done in the tab"
-	lede="Single purpose utilities for the work that interrupts real work. Each one runs in the page and keeps your file on your machine."
->
-	<!-- The controls stay on the tinted band; the seam below divides them from the results. -->
-	<div class="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
-		<SearchInput label="Search tools" bind:value={query} shortcut="/" class="w-full md:max-w-xs" />
+<section class="relative isolate overflow-clip bg-muted" aria-labelledby="tools-title">
+	<div
+		class="mx-auto grid w-full max-w-page gap-14 px-5 pt-32 pb-16 sm:px-10 md:pt-40 md:pb-24 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:px-14"
+	>
+		<div class="enter-group">
+			<Badge variant="secondary" class="enter gap-2">
+				<span class="size-1.5 rounded-full bg-success" aria-hidden="true"></span>
+				Free, runs in your browser, nothing uploaded
+			</Badge>
+			<h1
+				id="tools-title"
+				class="enter mt-5 max-w-[16ch] text-heading-lg font-medium text-balance md:text-display"
+			>
+				Small jobs, done in the tab
+			</h1>
+			<p class="enter mt-5 max-w-[50ch] text-body-lg text-pretty text-muted-foreground">
+				Single purpose utilities for the work that interrupts real work. Open one, do the thing,
+				close the tab.
+			</p>
 
-		<ToggleGroup bind:value={selected} type="single" variant="outline" size="lg" label="Category" class="md:ml-auto">
-			{#each devToolCategories as category (category)}
-				<ToggleGroupItem value={category}>
-					{category}
-					<span class="font-mono text-caption tabular-nums opacity-65">{countFor(category)}</span>
-				</ToggleGroupItem>
-			{/each}
-		</ToggleGroup>
+			<div class="enter mt-8 flex flex-col gap-4">
+				<SearchInput label="Search tools" bind:value={query} shortcut="/" class="w-full max-w-sm" />
+				<ToggleGroup bind:value={selected} type="single" variant="outline" size="lg" label="Category">
+					{#each devToolCategories as category (category)}
+						<ToggleGroupItem value={category}>
+							{category}
+							<span class="font-mono text-caption tabular-nums opacity-65">{countFor(category)}</span>
+						</ToggleGroupItem>
+					{/each}
+				</ToggleGroup>
+			</div>
+		</div>
+
+		<!-- Real samples from the catalogue: what goes in, what comes out. -->
+		<Card variant="secondary" class="enter hidden gap-0 bg-background/60 p-1.5 py-1.5 lg:block" aria-hidden="true">
+			<ul class="divide-y divide-border rounded-xl bg-background">
+				{#each heroSamples as tool (tool.slug)}
+					{@const Icon = categoryIcon(tool.category)}
+					<li class="flex items-center gap-4 px-4 py-4">
+						<span class="grid size-9 shrink-0 place-items-center rounded-md bg-muted text-foreground">
+							<Icon class="size-4" />
+						</span>
+						<div class="min-w-0 flex-1">
+							<p class="text-body-sm font-medium text-foreground">{tool.title}</p>
+							<p class="mt-0.5 truncate font-mono text-caption text-muted-foreground">
+								{tool.sample.from}
+							</p>
+							<p class="truncate font-mono text-caption text-foreground">
+								<span>→ </span>{tool.sample.to}
+							</p>
+						</div>
+					</li>
+				{/each}
+			</ul>
+		</Card>
 	</div>
-</PageHero>
+</section>
 
 <section class="relative isolate bg-background pt-16 pb-16 md:pt-24 md:pb-24">
 	<!-- The seam the homepage uses between two surfaces, carrying the live count. -->
@@ -137,10 +187,32 @@ const description =
 					</ul>
 				</div>
 			{/each}
-
-			<p class="py-6 font-mono text-caption text-muted-foreground">
-				Every one of them runs in your browser. Nothing you open here is uploaded.
-			</p>
 		</div>
 	{/if}
 </section>
+
+<style>
+	/* Entrance without a hidden resting state: with no JS the hero simply sits. */
+	@media (prefers-reduced-motion: no-preference) {
+		.enter {
+			transition:
+				opacity var(--duration-enter) var(--ease-out),
+				transform var(--duration-enter) var(--ease-out);
+		}
+		.enter-group > :nth-child(2) {
+			transition-delay: 70ms;
+		}
+		.enter-group > :nth-child(3) {
+			transition-delay: 140ms;
+		}
+		.enter-group > :nth-child(4) {
+			transition-delay: 210ms;
+		}
+		@starting-style {
+			.enter {
+				opacity: 0;
+				transform: translateY(14px);
+			}
+		}
+	}
+</style>
