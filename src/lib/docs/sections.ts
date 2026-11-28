@@ -1,8 +1,11 @@
-import { docs } from "virtual:docvia/source";
+import { listDocs } from "./pages";
 
 export const DOC_SECTIONS = ["packages", "templates"] as const;
 
-type Fm = { title?: string; order?: number; draft?: boolean };
+const LABELS: Record<(typeof DOC_SECTIONS)[number], string> = {
+	packages: "Packages",
+	templates: "Templates"
+};
 
 export type DocsNavSectionData = {
 	id: string;
@@ -10,37 +13,28 @@ export type DocsNavSectionData = {
 	items: { href: string; label: string }[];
 };
 
-const LABELS: Record<string, string> = { packages: "Packages", templates: "Templates" };
-
-/** getPages() has empty frontmatter in dev, so each page is fetched for real metadata. */
 export async function loadDocsNav(): Promise<DocsNavSectionData[]> {
-	const entries = docs.getPages();
 	return Promise.all(
-		DOC_SECTIONS.map(async (section) => {
-			const pages = (
-				await Promise.all(
-					entries
-						.filter((e) => e.slugs[0] === section)
-						.map(async (e) => {
-							const page = await docs.getPage(e.slugs);
-							const data = (page?.data ?? {}) as Fm;
-							if (data.draft) return null;
-							const isIndex = e.slugs.length === 1;
-							return {
-								href: `/docs/${e.slugs.join("/")}`,
-								label: isIndex ? "Overview" : (data.title ?? e.slugs.at(-1) ?? ""),
-								order: isIndex ? -1 : (data.order ?? Number.MAX_SAFE_INTEGER)
-							};
-						})
-				)
-			)
-				.filter((p): p is NonNullable<typeof p> => p !== null)
-				.sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
+		DOC_SECTIONS.map(async (id) => {
+			const pages = await listDocs([id], { includeIndex: true });
 			return {
-				id: section,
-				label: LABELS[section],
-				items: pages.map(({ href, label }) => ({ href, label }))
+				id,
+				label: LABELS[id],
+				items: pages.map((p) => ({
+					href: `/docs/${p.slugs.join("/")}`,
+					label: p.slugs.length === 1 ? "Overview" : p.title
+				}))
 			};
 		})
 	);
 }
+
+/** Top-level docvia folders that have their own route; everything else is a guide. */
+export const NON_GUIDE_ROOTS: string[] = ["learn", ...DOC_SECTIONS];
+
+export const LEARN_LANGUAGES: Record<string, { name: string; tagline: string }> = {
+	go: {
+		name: "Go",
+		tagline: "Concurrency primitives, channels, and the things that make Go feel like Go."
+	}
+};
