@@ -1,5 +1,5 @@
 import jwt, { type JwtPayload } from "jsonwebtoken";
-import { env } from "$env/dynamic/private";
+import { env } from "$lib/server/env";
 
 const expiresInMinutes = 30;
 

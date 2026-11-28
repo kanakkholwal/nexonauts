@@ -52,6 +52,7 @@
 		"nprogress": "^0.2.0",
 		"pdf-lib": "^1.17.1",
 		"pretty": "^2.0.0",
+		"punycode.js": "^2.3.1",
 		"rehype-highlight": "^7.0.2",
 		"rehype-raw": "^7.0.0",
 		"remark-gfm": "^4.0.1",
@@ -107,5 +108,8 @@
 		"zod": "^4.6.7",
 		"sharp": "^0.35.5",
 		"svelte": "^5.59.2"
+	},
+	"patchedDependencies": {
+		"tr46@5.1.1": "patches/tr46@5.1.1.patch"
 	}
 }

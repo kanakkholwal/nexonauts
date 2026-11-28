@@ -1,5 +1,5 @@
 import { createFetch } from "@better-fetch/fetch";
-import { env } from "$env/dynamic/private";
+import { env } from "$lib/server/env";
 
 type FetchInstance = ReturnType<typeof createFetch>;
 

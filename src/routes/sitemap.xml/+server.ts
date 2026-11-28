@@ -1,5 +1,5 @@
 import { docs } from "virtual:docvia/source";
-import { env } from "$env/dynamic/private";
+import { env } from "$lib/server/env";
 import { devTools } from "../dev-tools/tools";
 import type { RequestHandler } from "./$types";
 

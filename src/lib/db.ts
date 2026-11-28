@@ -1,6 +1,6 @@
 import { type Db, MongoClient, type MongoClientOptions } from "mongodb";
 import mongoose, { type ConnectOptions, type Mongoose } from "mongoose";
-import { env } from "$env/dynamic/private";
+import { env } from "$lib/server/env";
 
 declare const global: {
 	mongoose: { conn: Mongoose | null; promise: Promise<Mongoose> | null };
