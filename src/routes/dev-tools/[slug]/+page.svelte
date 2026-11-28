@@ -23,6 +23,8 @@ import {
 	EmptyTitle
 } from "$lib/components/ui/empty";
 import { categoryIcon } from "../icons";
+import ToolAbout from "../tool-about.svelte";
+import { toolContent } from "../tool-content";
 import ToolTile from "../tool-tile.svelte";
 import { devTools } from "../tools";
 
@@ -40,6 +42,7 @@ const related = $derived(
 	].slice(0, 3)
 );
 
+const content = $derived(toolContent[data.tool.slug]);
 const canonical = $derived(`${appConfig.url}/dev-tools/${data.tool.slug}`);
 </script>
 
@@ -54,6 +57,7 @@ const canonical = $derived(`${appConfig.url}/dev-tools/${data.tool.slug}`);
 
 {#if ToolComponent}
 	<ToolComponent />
+	{#if content}<ToolAbout {content} />{/if}
 {:else}
 	{@const Icon = categoryIcon(data.tool.category)}
 	<div class="border-b border-border">
